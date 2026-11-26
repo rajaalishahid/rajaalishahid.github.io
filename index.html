@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raja Ali Shahid | Cybersecurity Student & Threat Analyst</title>
+  <meta name="description" content="Official portfolio, cybersecurity projects, and certifications of Raja Ali Shahid, Riphah International University, Islamabad." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 25px 15px 70px;
+    }
+    .navbar {
+      display: flex;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 8px 14px;
+      border-radius: 30px;
+      border: 1px solid #38bdf844;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-btn.active, .nav-btn:hover { background: #0284c7; color: #ffffff; }
+    .container {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #38bdf844;
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      padding: 36px 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* Home Section */
+    .home-center { text-align: center; }
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      margin-bottom: 16px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+    h1 { font-size: 2rem; color: #ffffff; margin-bottom: 6px; }
+    .subtitle { color: #38bdf8; font-weight: 600; font-size: 1.05rem; margin-bottom: 6px; }
+    .uni { color: #94a3b8; font-size: 0.95rem; margin-bottom: 18px; }
+    .bio { color: #cbd5e1; line-height: 1.6; font-size: 0.98rem; margin-bottom: 22px; max-width: 620px; margin-inline: auto; }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; }
+    .tag {
+      background: #0f172a;
+      border: 1px solid #38bdf855;
+      color: #7dd3fc;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+    }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #0284c7; color: #ffffff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .btn-secondary:hover { border-color: #38bdf8; color: #38bdf8; }
+    .btn-danger { background: #dc2626; color: #fff; padding: 5px 10px; font-size: 0.8rem; }
+
+    /* Cards Grid for Projects & Certifications */
+    .sec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+    .sec-header h2 { color: #ffffff; font-size: 1.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .item-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .item-card:hover { border-color: #38bdf888; }
+    .item-card h3 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 8px; }
+    .item-card p { color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin-bottom: 12px; }
+    .item-meta { font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px; }
+    .item-link { color: #7dd3fc; font-size: 0.88rem; text-decoration: none; font-weight: 600; }
+    .item-link:hover { text-decoration: underline; }
+
+    /* Admin Floating Button & Modal */
+    .admin-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .admin-toggle:hover { color: #38bdf8; border-color: #38bdf8; }
+    .admin-panel {
+      display: none;
+      margin-top: 24px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .admin-panel.open { display: block; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    footer { margin-top: 26px; text-align: center; font-size: 0.8rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Tabs -->
+  <nav class="navbar">
+    <button class="nav-btn active" onclick="showTab('home', this)">Home</button>
+    <button class="nav-btn" onclick="showTab('projects', this)">Projects</button>
+    <button class="nav-btn" onclick="showTab('certs', this)">Certifications</button>
+  </nav>
+
+  <div class="container">
+    <!-- HOME SECTION -->
+    <div id="home" class="section active home-center">
+      <img src="https://github.com/rajaalishahid.png" alt="Raja Ali Shahid" class="avatar" />
+      <h1>Raja Ali Shahid</h1>
+      <div class="subtitle">Cybersecurity Student &amp; Threat Analyst</div>
+      <div class="uni">Riphah International University, Islamabad, Pakistan</div>
+      <p class="bio">
+        Defending systems, detecting threats, and securing digital infrastructure. Focused on hands-on network security, vulnerability assessment, web application security, and SOC analysis.
+      </p>
+      <div class="skills">
+        <span class="tag">Network Security</span>
+        <span class="tag">Threat Analysis</span>
+        <span class="tag">Penetration Testing</span>
+        <span class="tag">Vulnerability Assessment</span>
+        <span class="tag">SOC Analysis</span>
+        <span class="tag">Linux &amp; Burp Suite</span>
+      </div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/rajaalishahid" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+        <a href="https://github.com/rajaalishahid" target="_blank" class="btn btn-secondary">GitHub</a>
+        <a href="mailto:rajaalishahid2005@gmail.com" class="btn btn-secondary">Email Me</a>
+      </div>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <div id="projects" class="section">
+      <div class="sec-header">
+        <h2>Cybersecurity &amp; Dev Projects</h2>
+      </div>
+      <div id="projects-grid" class="grid"></div>
+    </div>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <div id="certs" class="section">
+      <div class="sec-header">
+        <h2>Certifications &amp; Training</h2>
+      </div>
+      <div id="certs-grid" class="grid"></div>
+    </div>
+
+    <!-- ADMIN / UPDATE PANEL -->
+    <div id="admin-panel" class="admin-panel">
+      <div class="sec-header">
+        <h2>Update Portfolio Content</h2>
+        <button class="btn btn-secondary" onclick="closeAdmin()">Close</button>
+      </div>
+      <div class="form-group">
+        <label>Section Type</label>
+        <select id="item-type">
+          <option value="project">Project</option>
+          <option value="cert">Certification</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title (Project Name or Certificate Name)</label>
+        <input type="text" id="item-title" placeholder="e.g., Network Packet Sniffer / Google Cybersecurity Certificate" />
+      </div>
+      <div class="form-group">
+        <label>Issuer / Tech Stack (e.g., C++ &amp; Win32 API or Coursera / Cisco)</label>
+        <input type="text" id="item-meta" placeholder="e.g., Burp Suite, Kali Linux | 2026" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="item-desc" rows="2" placeholder="Brief summary of the project or certification..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Link (GitHub Repo or Credential URL - Optional)</label>
+        <input type="text" id="item-link" placeholder="https://github.com/rajaalishahid/..." />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-primary" onclick="addItem()">+ Add Item</button>
+        <button class="btn btn-secondary" onclick="exportHTML()">Download Updated index.html</button>
+      </div>
+      <p style="font-size:0.8rem; color:#94a3b8; margin-top:10px;">
+        Tip: Items add ya delete karne ke baad <b>"Download Updated index.html"</b> dabayein aur us file ko GitHub par upload/replace kar dein taake sab ko permanent nazar aaye.
+      </p>
+    </div>
+
+    <footer>&copy; 2026 Raja Ali Shahid &bull; Islamabad, Pakistan</footer>
+  </div>
+
+  <button class="admin-toggle" onclick="openAdmin()">&#9881; Update Portfolio</button>
+
+  <script id="portfolio-data-script">
+    const ADMIN_PIN = "4156";
+    let isAdmin = false;
+
+    let portfolioData = {
+      projects: [
+        {
+          title: "Windows User Activity & Process Monitor",
+          meta: "C++ • Win32 API • Visual Studio",
+          desc: "Desktop GUI utility built using tlhelp32.h to track real-time running Windows processes and log user login/logout sessions.",
+          link: "https://github.com/rajaalishahid"
+        },
+        {
+          title: "Web Application Vulnerability Labs",
+          meta: "Burp Suite • Kali Linux • ffuf",
+          desc: "Hands-on authentication fuzzing, HTTP proxy traffic interception, and web security assessments.",
+          link: "https://github.com/rajaalishahid"
+        }
+      ],
+      certs: [
+        {
+          title: "Cybersecurity & Threat Analysis Training",
+          meta: "DevelopersHub Corporation • 2026",
+          desc: "Practical training in network defense, vulnerability assessment, and SOC monitoring fundamentals.",
+          link: "https://www.linkedin.com/in/rajaalishahid"
+        },
+        {
+          title: "BS Cybersecurity Coursework",
+          meta: "Riphah International University, Islamabad",
+          desc: "Core focus on Network Security, Linux System Administration, Data Structures, and Database Security.",
+          link: "https://www.linkedin.com/in/rajaalishahid"
+        }
+      ]
+    };
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderAll() {
+      const pGrid = document.getElementById('projects-grid');
+      const cGrid = document.getElementById('certs-grid');
+      pGrid.innerHTML = '';
+      cGrid.innerHTML = '';
+
+      portfolioData.projects.forEach((p, idx) => {
+        pGrid.innerHTML += `
+          <div class="item-card">
+            <div>
+              <h3>${p.title}</h3>
+              <div class="item-meta">${p.meta}</div>
+              <p>${p.desc}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              ${p.link ? `<a href="${p.link}" target="_blank" class="item-link">View Project &rarr;</a>` : '<span></span>'}
+              ${isAdmin ? `<button class="btn btn-danger" onclick="deleteItem('projects', ${idx})">Delete</button>` : ''}
+            </div>
+          </div>`;
+      });
+
+      portfolioData.certs.forEach((c, idx) => {
+        cGrid.innerHTML += `
+          <div class="item-card">
+            <div>
+              <h3>${c.title}</h3>
+              <div class="item-meta">${c.meta}</div>
+              <p>${c.desc}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              ${c.link ? `<a href="${c.link}" target="_blank" class="item-link">Verify / Details &rarr;</a>` : '<span></span>'}
+              ${isAdmin ? `<button class="btn btn-danger" onclick="deleteItem('certs', ${idx})">Delete</button>` : ''}
+            </div>
+          </div>`;
+      });
+    }
+
+    function openAdmin() {
+      if (!isAdmin) {
+        const pin = prompt("Enter Update PIN (Default: 4156):");
+        if (pin !== ADMIN_PIN) { alert("Incorrect PIN!"); return; }
+        isAdmin = true;
+      }
+      document.getElementById('admin-panel').classList.add('open');
+      renderAll();
+    }
+
+    function closeAdmin() {
+      isAdmin = false;
+      document.getElementById('admin-panel').classList.remove('open');
+      renderAll();
+    }
+
+    function addItem() {
+      const type = document.getElementById('item-type').value;
+      const title = document.getElementById('item-title').value.trim();
+      const meta = document.getElementById('item-meta').value.trim();
+      const desc = document.getElementById('item-desc').value.trim();
+      const link = document.getElementById('item-link').value.trim();
+
+      if (!title || !desc) { alert("Please enter at least Title and Description."); return; }
+
+      const newItem = { title, meta, desc, link };
+      if (type === 'project') {
+        portfolioData.projects.unshift(newItem);
+      } else {
+        portfolioData.certs.unshift(newItem);
+      }
+
+      document.getElementById('item-title').value = '';
+      document.getElementById('item-meta').value = '';
+      document.getElementById('item-desc').value = '';
+      document.getElementById('item-link').value = '';
+      renderAll();
+      alert("Added! Don't forget to click 'Download Updated index.html' to save permanently on GitHub.");
+    }
+
+    function deleteItem(category, index) {
+      if (confirm("Delete this item?")) {
+        portfolioData[category].splice(index, 1);
+        renderAll();
+      }
+    }
+
+    function exportHTML() {
+      closeAdmin();
+      const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const updatedDoc = fullDoc.replace(
+        /let portfolioData = \{[\s\S]*?\};/,
+        "let portfolioData = " + JSON.stringify(portfolioData, null, 2) + ";"
+      );
+      const blob = new Blob([updatedDoc], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
