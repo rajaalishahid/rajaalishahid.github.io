@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raja Ali Shahid | Cybersecurity Student & Threat Analyst</title>
-  <meta name="description" content="Official portfolio, cybersecurity projects, and certifications of Raja Ali Shahid, Riphah International University, Islamabad." />
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raja Ali Shahid | Cybersecurity Student &amp; Threat Analyst</title>
+  <meta name="description" content="Official portfolio, cybersecurity projects, and certifications of Raja Ali Shahid, Riphah International University, Islamabad.">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
@@ -162,7 +161,7 @@
   <div class="container">
     <!-- HOME SECTION -->
     <div id="home" class="section active home-center">
-      <img src="https://github.com/rajaalishahid.png" alt="Raja Ali Shahid" class="avatar" />
+      <img src="https://github.com/rajaalishahid.png" alt="Raja Ali Shahid" class="avatar">
       <h1>Raja Ali Shahid</h1>
       <div class="subtitle">Cybersecurity Student &amp; Threat Analyst</div>
       <div class="uni">Riphah International University, Islamabad, Pakistan</div>
@@ -189,7 +188,29 @@
       <div class="sec-header">
         <h2>Cybersecurity &amp; Dev Projects</h2>
       </div>
-      <div id="projects-grid" class="grid"></div>
+      <div id="projects-grid" class="grid">
+          <div class="item-card">
+            <div>
+              <h3>Windows User Activity &amp; Process Monitor</h3>
+              <div class="item-meta">C++ • Win32 API • Visual Studio</div>
+              <p>Desktop GUI utility built using tlhelp32.h to track real-time running Windows processes and log user login/logout sessions.</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <a href="https://github.com/rajaalishahid" target="_blank" class="item-link">View Project →</a>
+              
+            </div>
+          </div>
+          <div class="item-card">
+            <div>
+              <h3>Web Application Vulnerability Labs</h3>
+              <div class="item-meta">Burp Suite • Kali Linux • ffuf</div>
+              <p>Hands-on authentication fuzzing, HTTP proxy traffic interception, and web security assessments.</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <a href="https://github.com/rajaalishahid" target="_blank" class="item-link">View Project →</a>
+              
+            </div>
+          </div></div>
     </div>
 
     <!-- CERTIFICATIONS SECTION -->
@@ -197,7 +218,29 @@
       <div class="sec-header">
         <h2>Certifications &amp; Training</h2>
       </div>
-      <div id="certs-grid" class="grid"></div>
+      <div id="certs-grid" class="grid">
+          <div class="item-card">
+            <div>
+              <h3>Cybersecurity &amp; Threat Analysis Training</h3>
+              <div class="item-meta">DevelopersHub Corporation • 2026</div>
+              <p>Practical training in network defense, vulnerability assessment, and SOC monitoring fundamentals.</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <a href="https://www.linkedin.com/in/rajaalishahid" target="_blank" class="item-link">Verify / Details →</a>
+              
+            </div>
+          </div>
+          <div class="item-card">
+            <div>
+              <h3>BS Cybersecurity Coursework</h3>
+              <div class="item-meta">Riphah International University, Islamabad</div>
+              <p>Core focus on Network Security, Linux System Administration, Data Structures, and Database Security.</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <a href="https://www.linkedin.com/in/rajaalishahid" target="_blank" class="item-link">Verify / Details →</a>
+              
+            </div>
+          </div></div>
     </div>
 
     <!-- ADMIN / UPDATE PANEL -->
@@ -215,11 +258,11 @@
       </div>
       <div class="form-group">
         <label>Title (Project Name or Certificate Name)</label>
-        <input type="text" id="item-title" placeholder="e.g., Network Packet Sniffer / Google Cybersecurity Certificate" />
+        <input type="text" id="item-title" placeholder="e.g., Network Packet Sniffer / Google Cybersecurity Certificate">
       </div>
       <div class="form-group">
         <label>Issuer / Tech Stack (e.g., C++ &amp; Win32 API or Coursera / Cisco)</label>
-        <input type="text" id="item-meta" placeholder="e.g., Burp Suite, Kali Linux | 2026" />
+        <input type="text" id="item-meta" placeholder="e.g., Burp Suite, Kali Linux | 2026">
       </div>
       <div class="form-group">
         <label>Description</label>
@@ -227,7 +270,7 @@
       </div>
       <div class="form-group">
         <label>Link (GitHub Repo or Credential URL - Optional)</label>
-        <input type="text" id="item-link" placeholder="https://github.com/rajaalishahid/..." />
+        <input type="text" id="item-link" placeholder="https://github.com/rajaalishahid/...">
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
         <button class="btn btn-primary" onclick="addItem()">+ Add Item</button>
@@ -238,45 +281,45 @@
       </p>
     </div>
 
-    <footer>&copy; 2026 Raja Ali Shahid &bull; Islamabad, Pakistan</footer>
+    <footer>© 2026 Raja Ali Shahid • Islamabad, Pakistan</footer>
   </div>
 
-  <button class="admin-toggle" onclick="openAdmin()">&#9881; Update Portfolio</button>
+  <button class="admin-toggle" onclick="openAdmin()">⚙ Update Portfolio</button>
 
   <script id="portfolio-data-script">
     const ADMIN_PIN = "4156";
     let isAdmin = false;
 
     let portfolioData = {
-      projects: [
-        {
-          title: "Windows User Activity & Process Monitor",
-          meta: "C++ • Win32 API • Visual Studio",
-          desc: "Desktop GUI utility built using tlhelp32.h to track real-time running Windows processes and log user login/logout sessions.",
-          link: "https://github.com/rajaalishahid"
-        },
-        {
-          title: "Web Application Vulnerability Labs",
-          meta: "Burp Suite • Kali Linux • ffuf",
-          desc: "Hands-on authentication fuzzing, HTTP proxy traffic interception, and web security assessments.",
-          link: "https://github.com/rajaalishahid"
-        }
-      ],
-      certs: [
-        {
-          title: "Cybersecurity & Threat Analysis Training",
-          meta: "DevelopersHub Corporation • 2026",
-          desc: "Practical training in network defense, vulnerability assessment, and SOC monitoring fundamentals.",
-          link: "https://www.linkedin.com/in/rajaalishahid"
-        },
-        {
-          title: "BS Cybersecurity Coursework",
-          meta: "Riphah International University, Islamabad",
-          desc: "Core focus on Network Security, Linux System Administration, Data Structures, and Database Security.",
-          link: "https://www.linkedin.com/in/rajaalishahid"
-        }
-      ]
-    };
+  "projects": [
+    {
+      "title": "Windows User Activity & Process Monitor",
+      "meta": "C++ • Win32 API • Visual Studio",
+      "desc": "Desktop GUI utility built using tlhelp32.h to track real-time running Windows processes and log user login/logout sessions.",
+      "link": "https://github.com/rajaalishahid"
+    },
+    {
+      "title": "Web Application Vulnerability Labs",
+      "meta": "Burp Suite • Kali Linux • ffuf",
+      "desc": "Hands-on authentication fuzzing, HTTP proxy traffic interception, and web security assessments.",
+      "link": "https://github.com/rajaalishahid"
+    }
+  ],
+  "certs": [
+    {
+      "title": "Cybersecurity & Threat Analysis Training",
+      "meta": "DevelopersHub Corporation • 2026",
+      "desc": "Practical training in network defense, vulnerability assessment, and SOC monitoring fundamentals.",
+      "link": "https://www.linkedin.com/in/rajaalishahid"
+    },
+    {
+      "title": "BS Cybersecurity Coursework",
+      "meta": "Riphah International University, Islamabad",
+      "desc": "Core focus on Network Security, Linux System Administration, Data Structures, and Database Security.",
+      "link": "https://www.linkedin.com/in/rajaalishahid"
+    }
+  ]
+};
 
     function showTab(tabId, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -385,5 +428,6 @@
 
     renderAll();
   </script>
-</body>
-</html>
+
+
+</body></html>
